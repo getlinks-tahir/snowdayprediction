@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import SiteChrome from "@/components/SiteChrome";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
@@ -57,6 +58,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   <link rel="preconnect" href="https://api.open-meteo.com" />
 </head>
       <body>
+        {/* Google Analytics */}
+<Script
+  src="https://www.googletagmanager.com/gtag/js?id=G-Y6DGR56MZZ"
+  strategy="afterInteractive"
+/>
+
+<Script id="google-analytics" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y6DGR56MZZ');
+  `}
+</Script>
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}
         </SiteChrome>
